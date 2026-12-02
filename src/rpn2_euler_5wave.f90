@@ -3,7 +3,7 @@ subroutine rpn2(ixy,maxm,meqn,mwaves,maux,mbc,mx,ql,qr,auxl,auxr,wave,s,amdq,apd
 ! Roe-solver for the Euler equations with a tracer variable and separate shear
 ! and entropy waves.
 
-! waves: 4
+! waves: 5
 ! equations: 5
 
 ! Conserved quantities:

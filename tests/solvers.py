@@ -217,8 +217,7 @@ SOLVERS = [
            euler(2), f_euler, swap=(1, 2)),
     Solver("euler_hlle_2D", 2, 4, 2, {"cparam": {"gamma": GAMMA}},
            euler(2), f_euler, swap=(1, 2), speed_bounds=einfeldt_euler),
-    # 5 waves (4 Euler + tracer contact): matches static.py and the source;
-    # euler_5wave_2D_constants.py says 4 (see README, "Known issues").
+    # 5 waves: 4 Euler waves plus a contact wave for the tracer.
     Solver("euler_5wave_2D", 2, 5, 5, {"cparam": {"gamma": GAMMA}},
            euler(2, extra=1), swap=(1, 2)),
     Solver("shallow_bathymetry_fwave_2D", 2, 3, 3,
@@ -262,8 +261,7 @@ NOT_COVERED = {
     "shallow_sphere_2D": "sphere metrics in aux and extra common blocks",
     "psystem_2D": "material properties in aux",
     # need an admissible-state model not yet written
-    "reactive_euler_with_efix_1D": "needs reactive-Euler state model; wave "
-                                   "count disagrees with static.py (README)",
+    "reactive_euler_with_efix_1D": "needs reactive-Euler state model",
     "mhd_roe_1D": "needs MHD state and flux model",
     "euler_hlle_with_walls_2D": "wall flags in aux",
     "advection_2D": "needs direction-dependent velocity handling",

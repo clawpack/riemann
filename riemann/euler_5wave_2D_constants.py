@@ -1,4 +1,4 @@
-num_waves = 4
+num_waves = 5
 num_eqn   = 5
 
 # Conserved quantities

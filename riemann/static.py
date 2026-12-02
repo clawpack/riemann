@@ -51,7 +51,10 @@ num_eqn = {
         'vc_acoustics_2D' : 3,
         'vc_elasticity_2D' : 5,
         'vc_acoustics_3D' : 4,
-        'euler_3D' : 5
+        'euler_3D' : 5,
+        'euler_mapgrid_3D' : 5,
+        'burgers_3D' : 1,
+        'vc_advection_3D' : 1
         }
 
 num_waves = {
@@ -76,7 +79,7 @@ num_waves = {
         'nonlinear_elasticity_fwave_1D' : 2,
         'nonlinear_elasticity_1D' : 2,
         'psystem_fwave_1D' : 2,
-        'reactive_euler_with_efix_1D' : 4,
+        'reactive_euler_with_efix_1D' : 3,
         'shallow_roe_with_efix_1D' : 2,
         'shallow_roe_tracer_1D' : 3,
         'shallow_roe_1D' : 2,
@@ -91,7 +94,7 @@ num_waves = {
         'acoustics_mapped_2D' : 2,
         'advection_2D' : 1,
         'burgers_2D' : 1,
-        'euler_mapgrid_2D' : 4,
+        'euler_mapgrid_2D' : 3,
         'euler_5wave_2D' : 5,
         'euler_4wave_2D' : 4,
         'euler_hlle_2D' : 2,
@@ -107,7 +110,10 @@ num_waves = {
         'vc_acoustics_2D' : 2,
         'vc_elasticity_2D' : 4,
         'vc_acoustics_3D' : 2,
-        'euler_3D' : 3
+        'euler_3D' : 3,
+        'euler_mapgrid_3D' : 3,
+        'burgers_3D' : 1,
+        'vc_advection_3D' : 1
         }
 
 fwave = {
@@ -140,6 +146,7 @@ fwave = {
         'shallow_hlle_1D' : False,
         'shallow_bathymetry_fwave_1D' : True,
         'shallow_1D_py' : None, # Includes both f-wave and non-f-wave solvers
+        'sw_aug_1D' : True,
         'vc_advection_1D' : False,
         'layered_shallow_water_1D' : True,
         'acoustics_2D' : False,
@@ -156,11 +163,14 @@ fwave = {
         'shallow_hlle_2D' : False,
         'shallow_roe_with_efix_2D' : False,
         'shallow_bathymetry_fwave_2D' : True,
-        'sw_aug_2D' : 3,
+        'sw_aug_2D' : True,
         'shallow_sphere_2D' : False,
         'vc_advection_2D' : False,
         'vc_acoustics_2D' : False,
         'vc_elasticity_2D' : False,
         'vc_acoustics_3D' : False,
-        'euler_3D' : False
+        'euler_3D' : False,
+        'euler_mapgrid_3D' : True,
+        'burgers_3D' : False,
+        'vc_advection_3D' : False
         }

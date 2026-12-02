@@ -24,7 +24,10 @@ cd riemann && pytest tests
 | `test_hlle_speeds_match_einfeldt` | HLLE wave speeds equal the Einfeldt estimates (true left/right sound speeds and Roe-averaged speeds) | Einfeldt (1988) |
 | `test_2d_reduces_to_1d` | `rpn2` with zero tangential velocity reproduces the matching `rp1` | |
 | `test_registry_matches_static` | the test registry matches `static.py`, which PyClaw uses to size arrays | |
+| `test_static_lists_every_compiled_solver` | every compiled solver (with `_ptwise` removed, as PyClaw does) has `num_eqn`, `num_waves` and a bool `fwave` in `static.py` | |
 | `test_constants_match_static` | `<name>_constants.py` sizes match `static.py` | |
+| `test_constants_modules_name_a_solver` | every `<name>_constants.py` is named after an existing solver module | |
+| `test_deprecated_constants_aliases` | the old names `mhd_1D_constants` and `acoustics_ptwise_2D_constants` still import, with a `DeprecationWarning` | |
 | `test_aux_arguments_are_arrays` | wrappers take `auxl`/`auxr` as arrays (uniform interface) | |
 | `test_registry_is_complete` | every compiled module is either tested or listed in `NOT_COVERED` with a reason | |
 
@@ -132,16 +135,6 @@ entry below.
   them as scalar floats and makes `maux` a required positional argument, so
   these Python signatures differ from every other solver's. `rpn2_kpp.f90`
   also lacks `intent(out)` on its outputs. Calls from Fortran are unaffected.
-- **`static.py` / `*_constants.py` disagreements.**
-  - `euler_5wave_2D_constants.num_waves` is 4; the solver writes 5 waves, and
-    `static.py` says 5.
-  - `euler_mapgrid_2D_constants.num_waves` is 3; `static.py` says 4.
-  - `reactive_euler_with_efix_1D_constants.num_waves` is 3, but `static.py`
-    says 4. The solver computes 3 waves yet sums the fluctuations over
-    `mwaves`, so a caller using 4 reads a 4th wave and speed that the solver
-    never set.
-  - `static.fwave` has no entry for `sw_aug_1D` (PyClaw would treat it as a
-    regular wave solver), and its `sw_aug_2D` entry is `3`, not `True`.
 - **`shallow_roe_with_efix` 1D vs 2D entropy fix.** `rpn2` skips the 3-wave
   (u+c) transonic check whenever the shear wave is right-going
   (`if (s(2,i) > 0) goto 200`), while `rp1` always performs it. The two

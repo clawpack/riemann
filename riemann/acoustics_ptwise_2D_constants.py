@@ -1,8 +1,8 @@
-num_waves = 3
-num_eqn   = 3
+"""Deprecated: use acoustics_2D_ptwise_constants, whose name matches the solver module."""
+import warnings
 
-# Conserved quantities
-pressure = 0
-x_velocity = 1
-y_velocity = 2
+warnings.warn("clawpack.riemann.acoustics_ptwise_2D_constants is deprecated; "
+              "use clawpack.riemann.acoustics_2D_ptwise_constants instead.",
+              DeprecationWarning, stacklevel=2)
 
+from .acoustics_2D_ptwise_constants import *  # noqa: E402,F401,F403
