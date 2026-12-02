@@ -24,7 +24,7 @@ from . import advection_1D_constants
 from . import burgers_1D_constants
 from . import cubic_1D_constants
 from . import euler_with_efix_1D_constants
-from . import mhd_1D_constants
+from . import mhd_roe_1D_constants
 from . import nonlinear_elasticity_fwave_1D_constants
 from . import reactive_euler_with_efix_1D_constants
 from . import shallow_roe_with_efix_1D_constants
@@ -34,6 +34,7 @@ from . import traffic_vc_1D_constants
 from . import traffic_vc_tracer_1D_constants
 from . import acoustics_2D_constants
 from . import acoustics_mapped_2D_constants
+from . import acoustics_2D_ptwise_constants
 from . import advection_2D_constants
 from . import burgers_2D_constants
 from . import euler_mapgrid_2D_constants

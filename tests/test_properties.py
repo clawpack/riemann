@@ -85,16 +85,7 @@ def test_registry_is_complete():
     assert not stale, f"no longer compiled, remove from registry: {stale}"
 
 
-# static.py fwave entries that are missing or not a bool (see README).
-STATIC_FWAVE_BAD = {"sw_aug_1D": "missing from static.fwave",
-                    "sw_aug_2D": "static.fwave value is 3, not True"}
-
-
-@pytest.mark.parametrize(
-    "solver",
-    [pytest.param(s, id=s.name, marks=pytest.mark.xfail(
-        strict=True, reason=STATIC_FWAVE_BAD[s.name])
-        if s.name in STATIC_FWAVE_BAD else ()) for s in SOLVERS])
+@pytest.mark.parametrize("solver", [pytest.param(s, id=s.name) for s in SOLVERS])
 def test_registry_matches_static(solver):
     """Registry sizes agree with riemann/static.py, which PyClaw uses."""
     from clawpack.riemann import static
@@ -103,9 +94,24 @@ def test_registry_matches_static(solver):
     assert static.fwave.get(solver.name) is solver.fwave
 
 
-# <name>_constants.py modules whose sizes disagree with static.py.
-CONSTANTS_MISMATCH = {"euler_5wave_2D", "euler_mapgrid_2D",
-                      "reactive_euler_with_efix_1D"}
+def test_static_lists_every_compiled_solver():
+    """Every compiled solver has num_eqn, num_waves and a bool fwave in
+    static.py.  PyClaw looks solvers up there by module name, with any
+    "_ptwise" suffix removed."""
+    from clawpack.riemann import static
+    names = {m.replace("_ptwise", "") for m in _compiled_modules()
+             if m != "mappedGrid"}
+    for table in ("num_eqn", "num_waves", "fwave"):
+        missing = sorted(names - set(getattr(static, table)))
+        assert not missing, f"static.{table} lacks {missing}"
+    not_bool = sorted(n for n in names
+                      if not isinstance(static.fwave[n], bool))
+    assert not not_bool, f"static.fwave values not bool: {not_bool}"
+
+
+# Old constants-module names kept only as deprecated aliases.
+DEPRECATED_CONSTANTS = {"mhd_1D": "mhd_roe_1D",
+                        "acoustics_ptwise_2D": "acoustics_2D_ptwise"}
 
 
 def _constants_modules():
@@ -114,23 +120,46 @@ def _constants_modules():
     for m in sorted(pkgutil.iter_modules(pkg.__path__), key=lambda m: m.name):
         if m.name.endswith("_constants") and m.name != "write_constants":
             base = m.name[:-len("_constants")]
-            marks = ()
-            if base in CONSTANTS_MISMATCH:
-                marks = pytest.mark.xfail(
-                    strict=True, reason="disagrees with static.py (see README)")
-            yield pytest.param(base, id=base, marks=marks)
+            if base not in DEPRECATED_CONSTANTS:
+                yield pytest.param(base, id=base)
 
 
 @pytest.mark.parametrize("base", list(_constants_modules()))
 def test_constants_match_static(base):
-    """<name>_constants.py num_eqn/num_waves agree with static.py."""
+    """<name>_constants.py num_eqn/num_waves agree with static.py.
+
+    PyClaw looks a solver up in static.py with any "_ptwise" removed."""
     from clawpack.riemann import static
     constants = rh.load(base + "_constants")
-    if base not in static.num_eqn:
-        pytest.skip(f"{base} is not listed in static.py")
+    key = base.replace("_ptwise", "")
+    if key not in static.num_eqn:
+        pytest.skip(f"{key} is not listed in static.py")
     for attr in ("num_eqn", "num_waves"):
         if hasattr(constants, attr):
-            assert getattr(constants, attr) == getattr(static, attr)[base], attr
+            assert getattr(constants, attr) == getattr(static, attr)[key], attr
+
+
+def test_constants_modules_name_a_solver():
+    """Each <name>_constants.py matches a compiled or Python solver module."""
+    import pkgutil
+    import clawpack.riemann as pkg
+    modules = {m.name for m in pkgutil.iter_modules(pkg.__path__)}
+    # layered_shallow_water_1D is compiled only by hand (see riemann/setup.py)
+    orphans = [p.values[0] for p in _constants_modules()
+               if p.values[0] not in modules
+               and p.values[0] != "layered_shallow_water_1D"]
+    assert not orphans, f"no solver module named {orphans}"
+
+
+@pytest.mark.parametrize("old, new", sorted(DEPRECATED_CONSTANTS.items()))
+def test_deprecated_constants_aliases(old, new):
+    import importlib
+    import sys
+    sys.modules.pop(f"clawpack.riemann.{old}_constants", None)
+    with pytest.warns(DeprecationWarning, match=new):
+        alias = importlib.import_module(f"clawpack.riemann.{old}_constants")
+    current = importlib.import_module(f"clawpack.riemann.{new}_constants")
+    assert alias.num_eqn == current.num_eqn
 
 
 # Wrappers whose auxl/auxr are not declared as arrays in the Fortran source,
