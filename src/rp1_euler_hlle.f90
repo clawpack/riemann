@@ -45,10 +45,10 @@ subroutine rp1(maxmx,meqn,mwaves,maux,mbc,mx,ql,qr,auxl,auxr,wave,s,amdq,apdq)
         p_r = gamma1 * (ql(3,i  ) - ql(1,i  )*u_r**2/2.d0)
         ! Enthalpy
         H_l = (qr(3,i-1) + p_l) / qr(1,i-1)
-        H_r = (ql(3,i  ) + p_l) / ql(1,i  )
+        H_r = (ql(3,i  ) + p_r) / ql(1,i  )
         ! Sound speed
-        c_l = dsqrt(gamma1*H_l-u_l**2/2.)
-        c_r = dsqrt(gamma1*H_r-u_r**2/2.)
+        c_l = dsqrt(gamma1*(H_l - 0.5d0*u_l**2))
+        c_r = dsqrt(gamma1*(H_r - 0.5d0*u_r**2))
 
         E_l = qr(3,i-1)
         E_r = ql(3,i  )

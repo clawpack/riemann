@@ -131,8 +131,7 @@ Steps:
 ## Known issues found by these tests
 
 Each issue is marked as a strict expected failure, so fixing it turns the
-test red until the mark is removed. The one exception is noted under the HLLE
-entry below.
+test red until the mark is removed.
 
 - **`auxl`/`auxr` not declared as arrays** in `rp1_acoustics.f90` and
   `rpn2_kpp.f90` (not declared at all) and in `rpn3_burgers.f90` (declared as
@@ -147,17 +146,3 @@ entry below.
   rarefaction and positive Roe-averaged velocity. Both still conserve.
   Which behavior is intended is a question for the maintainers, not for
   this test.
-- **Euler HLLE sound speed.** `rp1_euler_hlle.f90`, `rpn2_euler_hlle.f90`
-  and `rpn2_euler_hlle_with_walls.f90` compute the left and right sound
-  speeds as `sqrt(gamma1*H - u**2/2)` instead of
-  `sqrt(gamma1*(H - u**2/2))`; the 2D kinetic term also omits v². In
-  addition, `H_r` uses `p_l`. The Roe-averaged `c_hat` line is correct. As a
-  result:
-  - the HLLE speeds are underestimated (`test_hlle_speeds_match_einfeldt`,
-    strict, fails on every platform);
-  - when the computed c² is negative, the square root is NaN. Whether that
-    NaN reaches the output depends on how the processor evaluates
-    `MIN`/`MAX`: on x86-64 (CI) it does, on arm64 it did not. The
-    conservation, wave-sum, rotation and 1D/2D tests for these solvers
-    therefore carry a **non-strict** mark, and report XPASS where NaN
-    doesn't show through.
