@@ -27,8 +27,8 @@ subroutine rpn2(ixy,maxm,meqn,mwaves,maux,mbc,mx,ql,qr,auxl,auxr,wave,s,amdq,apd
 !            apdq the right-going flux difference  A^+ \Delta q
 
 
-! Note that the i'th Riemann problem has left state qr(i-1,:)
-!                                    and right state ql(i,:)
+! Note that the i'th Riemann problem has left state qr(:,i-1)
+!                                    and right state ql(:,i)
 ! From the basic clawpack routines, this routine is called with ql = qr
 
     implicit none
@@ -101,8 +101,8 @@ subroutine rpn2(ixy,maxm,meqn,mwaves,maux,mbc,mx,ql,qr,auxl,auxr,wave,s,amdq,apd
 !     # Note s(i,1) < 0   and   s(i,2) > 0.
 
     forall (m=1:meqn,  i=2-mbc: mx+mbc)
-    amdq(m,i) = s(1,i)*wave(m,1,i)
-    apdq(m,i) = s(2,i)*wave(m,2,i)
+        amdq(m,i) = s(1,i)*wave(m,1,i)
+        apdq(m,i) = s(2,i)*wave(m,2,i)
     end forall
 
     return
