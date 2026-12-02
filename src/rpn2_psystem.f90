@@ -167,6 +167,10 @@ subroutine rpn2(ixy,maxm,meqn,mwaves,maux,mbc,mx,ql,qr,auxl,auxr,fwave,s,amdq,ap
         sigma=dexp(E*eps)-1
         case (3)
         sigma=0.1*E*eps+beta*eps**3*E**3
+        case default
+        write(*,*) 'rpn2_psystem: unknown linearity_mat (aux(3,:)) =', linearity_mat
+        write(*,*) 'Allowed values are 1, 2 and 3.'
+        stop 1
         end select
         return
     END function
@@ -187,6 +191,10 @@ subroutine rpn2(ixy,maxm,meqn,mwaves,maux,mbc,mx,ql,qr,auxl,auxr,fwave,s,amdq,ap
         sigmap=E*dexp(E*eps)
         case (3)
         sigmap=0.1*E+3*beta*eps**2*E**3
+        case default
+        write(*,*) 'rpn2_psystem: unknown linearity_mat (aux(3,:)) =', linearity_mat
+        write(*,*) 'Allowed values are 1, 2 and 3.'
+        stop 1
         end select
         return
     END function
