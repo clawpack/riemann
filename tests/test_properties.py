@@ -54,7 +54,7 @@ def _states(solver, seed=SEED):
 def _compiled_modules():
     import pkgutil
     import clawpack.riemann as pkg
-    skip = {"riemann_tools", "riemann_interactive", "setup", "static",
+    skip = {"riemann_tools", "riemann_interactive", "static",
             "write_constants"}
     return sorted(m.name for m in pkgutil.iter_modules(pkg.__path__)
                   if m.ispkg is False and m.name not in skip
@@ -129,7 +129,7 @@ def test_constants_modules_name_a_solver():
     import pkgutil
     import clawpack.riemann as pkg
     modules = {m.name for m in pkgutil.iter_modules(pkg.__path__)}
-    # layered_shallow_water_1D is compiled only by hand (see riemann/setup.py)
+    # layered_shallow_water_1D is not built by meson.build
     orphans = [p.values[0] for p in _constants_modules()
                if p.values[0] not in modules
                and p.values[0] != "layered_shallow_water_1D"]
