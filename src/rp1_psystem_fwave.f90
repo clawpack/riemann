@@ -20,7 +20,7 @@ subroutine rp1(maxm,meqn,mwaves,maux,mbc,mx,ql,qr,auxl,auxr,fwave,s,amdq,apdq)
 ! aux fields: 1
 
 ! Conserved quantities:
-!       1 specific volume
+!       1 specific_volume
 !       2 velocity
 
 ! Auxiliary variables:

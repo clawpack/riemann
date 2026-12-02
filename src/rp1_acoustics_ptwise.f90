@@ -1,6 +1,13 @@
 ! ==============================================================================
 !  Point-wise version of the acoustics problem
 ! ==============================================================================
+!
+! waves: 2
+! equations: 2
+!
+! Conserved quantities:
+!       1 pressure
+!       2 velocity
 
 subroutine rp1_ptwise(num_eqn, num_aux, num_waves, q_l, q_r, aux_l, aux_r,    &
                       wave, s, amdq, apdq)

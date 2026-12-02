@@ -1,6 +1,12 @@
 ! ==============================================================================
 !  Point-wise version of a simple scalar advection problem
 ! ==============================================================================
+!
+! waves: 1
+! equations: 1
+!
+! Conserved quantities:
+!       1 q
 
 subroutine rp1_ptwise(num_eqn, num_aux, num_waves, q_l, q_r, aux_l, aux_r,    &
                       wave, s, amdq, apdq)

@@ -51,6 +51,20 @@ from . import vc_acoustics_3D_constants
 from . import euler_3D_constants
 from . import burgers_3D_constants
 from . import vc_advection_3D_constants
+from . import acoustics_1D_ptwise_constants
+from . import advection_1D_ptwise_constants
+from . import advection_color_1D_constants
+from . import euler_hlle_1D_constants
+from . import euler_hlle_2D_constants
+from . import euler_hlle_with_walls_2D_constants
+from . import psystem_fwave_1D_constants
+from . import shallow_bathymetry_fwave_1D_constants
+from . import shallow_bathymetry_fwave_2D_constants
+from . import shallow_hlle_1D_constants
+from . import shallow_hlle_2D_constants
+from . import sw_aug_1D_constants
+from . import sw_aug_2D_constants
+from . import traffic_vc_fwave_1D_constants
 from . import euler_mapgrid_3D_constants
 
 
