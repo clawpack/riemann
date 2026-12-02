@@ -16,6 +16,7 @@ cd riemann && pytest tests
 
 | Test | Property | Reference |
 |---|---|---|
+| `test_all_outputs_are_set` | every wave, speed and fluctuation is set, whatever the output arrays held before (the solver is called directly, since the f2py wrappers zero the outputs) | |
 | `test_constant_state_gives_zero_fluctuations` | consistency: q_l = q_r gives no waves and no fluctuations | LeVeque (2002) §4.12 |
 | `test_waves_sum_to_jump` | waves sum to q_r − q_l; f-waves sum to f(q_r) − f(q_l) | LeVeque (2002) §4.12, §15.5; Bale et al. (2002) |
 | `test_fluctuations_sum_to_flux_difference` | conservation: amdq + apdq = f(q_r) − f(q_l) | LeVeque (2002) §15.3 |
@@ -30,6 +31,12 @@ cd riemann && pytest tests
 | `test_deprecated_constants_aliases` | the old names `mhd_1D_constants` and `acoustics_ptwise_2D_constants` still import, with a `DeprecationWarning` | |
 | `test_aux_arguments_are_arrays` | wrappers take `auxl`/`auxr` as arrays (uniform interface) | |
 | `test_registry_is_complete` | every compiled module is either tested or listed in `NOT_COVERED` with a reason | |
+
+`test_transverse.py` checks the transverse solvers (`rpt2`) of the 2D solvers
+listed in its `TRANSVERSE`: for a uniform state, `bmasdq + bpasdq` equals the
+exact Jacobian of the transverse flux times `asdq`; changing one cell changes
+only its two interfaces; and the outputs do not depend on what the arrays held
+before the call (Clawpack's `flux2` calls `rpt2` twice with the same arrays).
 
 `test_write_constants.py` checks that every `<name>_constants.py` equals what
 `riemann/write_constants.py` generates from the solver's header comment, and

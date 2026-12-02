@@ -176,6 +176,23 @@ def test_aux_arguments_are_arrays(name, fname):
 # ---- properties ---------------------------------------------------------
 
 @pytest.mark.parametrize("solver, ixy", CASES)
+def test_all_outputs_are_set(solver, ixy):
+    """Every wave, speed and fluctuation at every interface is set, whatever
+    the output arrays held before the call.  (The f2py wrappers zero the
+    outputs, which would hide a solver that only adds to them.)"""
+    q, aux = _states(solver)
+    module = rh.load(solver.name)
+    solver.set_params(module)
+    out = rh.solve_raw(module, solver.fname, q, q, solver.mwaves, aux=aux,
+                       ixy=ixy, fill=np.nan)
+    for key, value in out.items():
+        unset = np.argwhere(np.isnan(rh.at_interfaces(value)))
+        assert unset.size == 0, (
+            f"{key} not set; first (component..., interface) indices: "
+            f"{unset[:3].tolist()}")
+
+
+@pytest.mark.parametrize("solver, ixy", CASES)
 def test_constant_state_gives_zero_fluctuations(solver, ixy):
     """Consistency: identical left and right states produce no fluctuation."""
     q, aux = _states(solver)

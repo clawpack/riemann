@@ -86,7 +86,7 @@ subroutine rp1(maxmx,num_eqn,num_waves,num_aux,num_ghost,num_cells, &
     ! amdq = SUM s*wave   over left-going waves
     ! apdq = SUM s*wave   over right-going waves
 
-    do m=1,num_waves
+    do m=1,num_eqn
         do i=2-num_ghost, num_cells+num_ghost
             amdq(m,i) = 0.d0
             apdq(m,i) = 0.d0
@@ -194,14 +194,17 @@ subroutine rp1(maxmx,num_eqn,num_waves,num_aux,num_ghost,num_cells, &
                 enddo
             apdq(m,i) = df - amdq(m,i)
             enddo
-            
-        ! tracer (which is in non-conservation form)
+
+        ! tracer (which is in non-conservation form): only the 3-wave
+        ! has a tracer component, so it alone determines both fluctuations
+        amdq(3,i) = 0.d0
+        apdq(3,i) = 0.d0
         if (s(3,i) < 0) then
-            amdq(m,i) = amdq(m,i) + s(3,i)*wave(m,3,i)
+            amdq(3,i) = s(3,i)*wave(3,3,i)
           else
-            apdq(m,i) = apdq(m,i) + s(3,i)*wave(m,3,i)
+            apdq(3,i) = s(3,i)*wave(3,3,i)
           endif
-          
+
         enddo
 
     return

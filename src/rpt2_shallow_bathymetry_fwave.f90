@@ -81,23 +81,28 @@ subroutine rpt2(ixy, imp, maxm, num_eqn, num_waves, num_aux, num_ghost,   &
         v_hat = (v_r * sqrt(h_r)) / h_root + (v_l * sqrt(h_l)) / h_root
         u_hat = (u_r * sqrt(h_r)) / h_root + (u_l * sqrt(h_l)) / h_root
 
+        ! Speeds in the transverse direction: Einfeldt estimates for the
+        ! gravity waves, and the Roe-averaged transverse velocity for the
+        ! shear wave
         s(1) = min(v_hat - sqrt(grav * h_bar), v_l - sqrt(grav * h_l))
         s(3) = max(v_hat + sqrt(grav * h_bar), v_r + sqrt(grav * h_r))
-        s(2) = 0.5d0 * (s(1) + s(2))
+        s(2) = v_hat
 
-        ! Determine asdq decompisition
+        ! Determine asdq decomposition
         beta(1) = s(3) * asdq(1, i) / (s(3) - s(1))                 &
                                 - asdq(transverse_index, i) / (s(3) - s(1))
-        beta(2) = -s(2) * asdq(1, i) + asdq(normal_index, i)
+        beta(2) = -u_hat * asdq(1, i) + asdq(normal_index, i)
         beta(3) = asdq(transverse_index, i) / (s(3) - s(1))         &
                                 - (s(1) * asdq(1, i) / (s(3) - s(1)))
 
-        ! Eigenvectors
+        ! Eigenvectors (rows: depth, normal momentum, transverse momentum)
         R(1, :) = [1.d0, 0.d0, 1.d0]
-        R(2, :) = [s(2), 1.d0, s(2)]
+        R(2, :) = [u_hat, 1.d0, u_hat]
         R(3, :) = [s(1), 0.d0, s(3)]
 
         ! Compute fluctuations
+        bmasdq(:, i) = 0.d0
+        bpasdq(:, i) = 0.d0
         do k = 1, num_waves
             if (s(k) < 0.d0) then
                 bmasdq(1, i) = bmasdq(1, i) + s(k) * beta(k) * R(1, k)
