@@ -21,8 +21,8 @@ subroutine rp1(maxmx,meqn,mwaves,maux,mbc,mx,ql,qr,auxl,auxr,wave,s,amdq,apdq)
 !            amdq the  left-going flux difference  A^- \Delta q
 !            apdq the right-going flux difference  A^+ \Delta q
 
-! Note that the i'th Riemann problem has left state qr(i-1,:)
-!                                    and right state ql(i,:)
+! Note that the i'th Riemann problem has left state qr(:,i-1)
+!                                    and right state ql(:,i)
 ! From the basic clawpack routine step1, rp is called with ql = qr = q.
 
 
