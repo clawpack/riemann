@@ -43,8 +43,8 @@
 ! This data is along a slice in the x-direction if ixy=1
 !     or the y-direction if ixy=2.
 
-!  Note that the i'th Riemann problem has left state qr(i-1,:)
-!     and right state ql(i,:)
+!  Note that the i'th Riemann problem has left state qr(:,i-1)
+!     and right state ql(:,i)
 !  From the basic clawpack routines, this routine is called with
 !     ql = qr
 !

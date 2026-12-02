@@ -15,8 +15,8 @@ c
 c This data is along a slice in the x-direction if ixy=1
 c     or the y-direction if ixy=2.
 
-c  Note that the i'th Riemann problem has left state qr(i-1,:)
-c     and right state ql(i,:)
+c  Note that the i'th Riemann problem has left state qr(:,i-1)
+c     and right state ql(:,i)
 c  From the basic clawpack routines, this routine is called with
 c     ql = qr
 c
