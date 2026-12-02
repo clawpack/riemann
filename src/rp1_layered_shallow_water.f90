@@ -5,6 +5,7 @@
 ! Parameter Specification
 ! waves:     4
 ! equations: 4
+! aux fields: 5
 
 ! Conserved quantities:
 !       1 depth_1

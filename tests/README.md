@@ -31,6 +31,11 @@ cd riemann && pytest tests
 | `test_aux_arguments_are_arrays` | wrappers take `auxl`/`auxr` as arrays (uniform interface) | |
 | `test_registry_is_complete` | every compiled module is either tested or listed in `NOT_COVERED` with a reason | |
 
+`test_write_constants.py` checks that every `<name>_constants.py` equals what
+`riemann/write_constants.py` generates from the solver's header comment, and
+that the script rejects malformed headers. After changing a header, run
+`python riemann/write_constants.py` to update the constants modules.
+
 `test_python_solvers.py` holds tests for the pure-Python solvers in
 `riemann/*_py.py`. At present it covers only `nonlinear_elasticity_1D`: each
 known `stress_relation` gives finite output, and an unknown one raises

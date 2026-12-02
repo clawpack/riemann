@@ -14,8 +14,8 @@ subroutine rpn2(ixy,maxm,meqn,mwaves,maux,mbc,mx,ql,qr,auxl,auxr,wave,s,amdq,apd
 
 ! Conserved quantities:
 !       1 density
-!       2 x-momentum
-!       3 y-momentum
+!       2 x_momentum
+!       3 y_momentum
 !       4 energy
 
     implicit none

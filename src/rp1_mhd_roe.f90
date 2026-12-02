@@ -9,13 +9,13 @@ subroutine rp1(maxmx, meqn, mwaves, maux, mbc, mx, ql, qr, auxl, auxr, wave, s, 
 !
 ! Conserved quantities:
 !       1 density
-!       2 momentum, x
-!       3 momentum, y
-!       4 momentum, z
+!       2 momentum_1
+!       3 momentum_2
+!       4 momentum_3
 !       5 energy
-!       6 magnetic field, x
-!       7 magnetic field, y
-!       8 magnetic field, z
+!       6 B_1
+!       7 B_2
+!       8 B_3
 !
 ! On input, ql contains the state vector at the left edge of each cell
 !           qr contains the state vector at the right edge of each cell

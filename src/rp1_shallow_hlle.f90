@@ -9,8 +9,8 @@ subroutine rp1(maxmx,meqn,mwaves,maux,mbc,mx,ql,qr,auxl,auxr,wave,s,amdq,apdq)
 ! equations: 2
 
 ! Conserved quantities:
-!       1 depth (h)
-!       2 momentum (hu)
+!       1 depth
+!       2 momentum
 
     implicit none
 
