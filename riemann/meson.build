@@ -42,7 +42,6 @@ python_sources = [
   'reactive_euler_with_efix_1D_constants.py',
   'riemann_interactive.py',
   'riemann_tools.py',
-  'setup.py',
   'shallow_1D_py.py',
   'shallow_bathymetry_fwave_1D_constants.py',
   'shallow_bathymetry_fwave_2D_constants.py',

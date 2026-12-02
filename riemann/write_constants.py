@@ -43,7 +43,7 @@ DEPRECATED_ALIASES = {'mhd_1D': 'mhd_roe_1D',
                       'acoustics_ptwise_2D': 'acoustics_2D_ptwise'}
 
 # Python modules in clawpack.riemann that are not compiled solvers.
-NOT_SOLVERS = {'riemann_tools', 'riemann_interactive', 'setup', 'static',
+NOT_SOLVERS = {'riemann_tools', 'riemann_interactive', 'static',
                'write_constants', 'mappedGrid'}
 
 PREFIX = {'1D': 'rp1', '2D': 'rpn2', '3D': 'rpn3'}
