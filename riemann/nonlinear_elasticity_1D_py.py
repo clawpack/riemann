@@ -104,6 +104,9 @@ def sigma(q, aux, problem_data):
         return np.exp(aux[K,:]*q[strain,:]) - 1.
     elif stress_relation == 'quadratic':
         return aux[K1,:]*q[strain,:] + aux[K2,:]*q[strain,:]**2
+    else:
+        raise ValueError("Unknown stress_relation %r; expected 'exponential' or 'quadratic'."
+                         % stress_relation)
 
 
 def sigmap(q, aux, problem_data):
@@ -113,3 +116,6 @@ def sigmap(q, aux, problem_data):
         return aux[K,:]*np.exp(aux[K,:]*q[strain,:])
     elif stress_relation == 'quadratic':
         return aux[K1,:] + 2*aux[K2,:]*q[strain,:]
+    else:
+        raise ValueError("Unknown stress_relation %r; expected 'exponential' or 'quadratic'."
+                         % stress_relation)

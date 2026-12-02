@@ -28,6 +28,11 @@ cd riemann && pytest tests
 | `test_aux_arguments_are_arrays` | wrappers take `auxl`/`auxr` as arrays (uniform interface) | |
 | `test_registry_is_complete` | every compiled module is either tested or listed in `NOT_COVERED` with a reason | |
 
+`test_python_solvers.py` holds tests for the pure-Python solvers in
+`riemann/*_py.py`. At present it covers only `nonlinear_elasticity_1D`: each
+known `stress_relation` gives finite output, and an unknown one raises
+`ValueError`.
+
 States are random but seeded (default 40 interior cells plus ghost cells),
 and checks use an absolute tolerance of 1e-12 scaled by the size of the data.
 Flux functions in `solvers.py` are the textbook forms of each system, written
