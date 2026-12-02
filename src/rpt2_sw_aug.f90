@@ -120,7 +120,7 @@ subroutine rpt2(ixy,imp,maxm,meqn,mwaves,maux,mbc,mx,ql,qr,aux1,aux2,aux3,asdq,b
             s1=dmin1(roe1,s1l)
             s3=dmax1(roe3,s3r)
 
-            s2=0.5d0*(s1+s3)
+            s2=vhat    ! shear wave: Roe-averaged transverse velocity
 
            s(1)=s1
            s(2)=s2
@@ -131,13 +131,13 @@ subroutine rpt2(ixy,imp,maxm,meqn,mwaves,maux,mbc,mx,ql,qr,aux1,aux2,aux3,asdq,b
          delf3=asdq(mv, i)
 
          beta(1) = (s3*delf1/(s3-s1))-(delf3/(s3-s1))
-         beta(2) = -s2*delf1 + delf2
+         beta(2) = -uhat*delf1 + delf2
          beta(3) = (delf3/(s3-s1))-(s1*delf1/(s3-s1))
 !======================End =================================================
 
 !=====================Set-up eigenvectors===================================
          r(1,1) = 1.d0
-         r(2,1) = s2
+         r(2,1) = uhat
          r(3,1) = s1
 
          r(1,2) = 0.d0
@@ -145,7 +145,7 @@ subroutine rpt2(ixy,imp,maxm,meqn,mwaves,maux,mbc,mx,ql,qr,aux1,aux2,aux3,asdq,b
          r(3,2) = 0.d0
 
          r(1,3) = 1.d0
-         r(2,3) = s2
+         r(2,3) = uhat
          r(3,3) = s3
 !============================================================================
 90      continue
