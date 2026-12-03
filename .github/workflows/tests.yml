@@ -31,7 +31,7 @@ jobs:
         python-version: '3.12'
 
     - name: Set up compilers
-      uses: fortran-lang/setup-fortran@v1.11.0
+      uses: fortran-lang/setup-fortran@v1.11.2
       with:
         compiler: gcc
         version: 15
