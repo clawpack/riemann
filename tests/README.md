@@ -43,6 +43,16 @@ before the call (Clawpack's `flux2` calls `rpt2` twice with the same arrays).
 that the script rejects malformed headers. After changing a header, run
 `python riemann/write_constants.py` to update the constants modules.
 
+`test_walls.py` checks the internal walls of `euler_hlle_with_walls_2D`
+(cells with aux = 0 are solid). At an interface between a fluid cell and a
+solid cell, the outputs must equal those of the same solver with no walls,
+applied to the fluid state and its mirror image (normal momentum negated),
+and no mass, tangential momentum or energy may cross the wall. Fluid|fluid
+interfaces must match the solver with no walls. When the tests were written,
+each of these errors in the wall code made all four tests fail: not negating
+the normal momentum, negating the tangential momentum instead, and ignoring
+a wall on the left.
+
 `test_python_solvers.py` holds tests for the pure-Python solvers in
 `riemann/*_py.py`. At present it covers only `nonlinear_elasticity_1D`: each
 known `stress_relation` gives finite output, and an unknown one raises
